@@ -1,62 +1,77 @@
-# Mapa de Procesos y Modelo de Ciclo de Vida
+# Mapa de Procesos y Modelo de Ciclo de Vida — Screen Reader
 
-> Generado con el workflow paralelo: Requisitos se ejecuta primero;
-> luego la rama de Hardware/Firmware (3 procesos) y la rama de
-> Software/Backend (2 procesos) se ejecutan de forma simultánea; al
-> final, Integración y despliegue une ambas ramas a este documento.
-> La definición formal del modelo de ciclo de vida se documenta en
-> la wiki, página `04c-Modelo-Ciclo-Vida`, no en este archivo.
+> Generado con el workflow de flujo único. La definición formal del
+> modelo de ciclo de vida (justificación, orden, relación entre
+> procesos) se documenta en la wiki, página `04c-Modelo-Ciclo-Vida`,
+> no en este archivo.
 
-## Proceso: Requisitos
+## Proceso: Definición de Necesidades y Requisitos de los Interesados
 
-- **Entradas:** Modelo verbal extendido, necesidades de negocio e interesados
-- **Actividades:** Elicitación, análisis y especificación de requisitos, tanto para el dispositivo (Hardware) como para la plataforma (Software)
-- **Salidas:** Documento de especificación de requisitos
-- **Recursos:** BABOK v3, entrevistas/supuestos del equipo
+- **Entradas:** Documento de Visión; perfiles de usuario final, administrador e instituciones aliadas.
+- **Actividades:** Elicitar expectativas mediante entrevistas o encuestas; priorizar necesidades de autonomía, navegación y soporte.
+- **Salidas:** Catálogo de necesidades de los interesados; perfiles de usuario y escenarios de uso.
+- **Recursos:** Usuarios con discapacidad visual, ONG, educadores, técnicas de elicitación (BABOK v3).
 
-## Rama Hardware / Firmware
+## Proceso: Definición de Requisitos del Sistema/Software
 
-### Proceso: Diseño de hardware y selección de componentes
+- **Entradas:** Necesidades de los interesados; restricciones tecnológicas y de calidad.
+- **Actividades:** Redactar requisitos funcionales (carga PDF/Word/HTML, lectura, Braille, IA) y no funcionales; validar trazabilidad y criterios de aceptación.
+- **Salidas:** Especificación de Requisitos de Software (SRS); matriz de trazabilidad.
+- **Recursos:** Herramientas de gestión de requisitos, estándares BABOK v3 / IEEE 29148, analistas.
 
-- **Entradas:** Requisitos funcionales de sensado/actuación; restricciones de consumo energético y costo
-- **Actividades:** Selección de sensores y actuadores, diseño del esquemático y la PCB, definición de la arquitectura eléctrica del dispositivo
-- **Salidas:** Esquemático aprobado, lista de materiales (BOM), prototipo de placa
-- **Recursos:** Software de diseño electrónico (KiCad/Altium), catálogo de componentes, datasheets de fabricantes
+## Proceso: Definición de la Arquitectura
 
-### Proceso: Desarrollo de firmware
+- **Entradas:** SRS; requisitos de compatibilidad multiplataforma, escalabilidad y seguridad.
+- **Actividades:** Diseñar la arquitectura modular; seleccionar stack (Python, motores TTS/NLP, protocolos USB/Bluetooth); definir interfaces externas.
+- **Salidas:** Documento de Arquitectura de Software; diagramas de componentes y despliegue.
+- **Recursos:** Herramientas de modelado (UML/C4), arquitecto de software.
 
-- **Entradas:** Esquemático y BOM aprobados (proceso anterior); requisitos funcionales de sensado/actuación
-- **Actividades:** Programación del microcontrolador, implementación de drivers de sensores, integración del protocolo de comunicación (LoRaWAN)
-- **Salidas:** Firmware compilado y versionado; documentación de pines y del protocolo usado
-- **Recursos:** IDE de firmware (Arduino), kit de desarrollo del microcontrolador, especificación del protocolo elegido
+## Proceso: Definición del Diseño
 
-### Proceso: Pruebas de integración hardware
+- **Entradas:** Documento de Arquitectura; requisitos de usabilidad y accesibilidad.
+- **Actividades:** Diseñar la interfaz intuitiva y botones accesibles; especificar flujos de comandos de voz, estructuras de datos y manejo de errores.
+- **Salidas:** Prototipos de interfaz accesibles; especificaciones de diseño detallado de módulos.
+- **Recursos:** Herramientas de diseño UX/UI (Figma), guías de diseño accesible, diseñadores.
 
-- **Entradas:** Prototipo de placa (proceso 1); firmware compilado (proceso 2)
-- **Actividades:** Pruebas de banco (consumo eléctrico, rango de sensado, estabilidad de la comunicación), ajustes de calibración
-- **Salidas:** Reporte de pruebas de hardware; lista de defectos y ajustes de calibración
-- **Recursos:** Banco de pruebas, multímetro/osciloscopio, dispositivo prototipo
+## Proceso: Implementación
 
-## Rama Software / Backend
+- **Entradas:** Diseño detallado; SRS; estándares de codificación.
+- **Actividades:** Programar módulos en Python; integrar algoritmos de reconocimiento de texto, NLP y síntesis de voz; aplicar encriptación y autenticación.
+- **Salidas:** Código fuente ejecutable; pruebas unitarias; documentación técnica del código.
+- **Recursos:** IDEs, librerías Python/IA, repositorios de código, desarrolladores.
 
-### Proceso: Desarrollo de API y backend de ingesta de datos
+## Proceso: Integración
 
-- **Entradas:** Protocolo de comunicación acordado con el equipo de Hardware (decisión de diseño temprana, no una dependencia de CI); requisitos de interfaz (Paso 2)
-- **Actividades:** Diseño del endpoint de ingesta, implementación del backend, definición del esquema de la base de datos de telemetría
-- **Salidas:** API de ingesta desplegada en entorno de pruebas; esquema de base de datos
-- **Recursos:** Framework backend elegido por el equipo, base de datos de series de tiempo, entorno de pruebas
+- **Entradas:** Módulos de software implementados; drivers de líneas Braille; APIs externas.
+- **Actividades:** Ensamblar el lector de archivos, motor TTS, comandos de voz, IA de contextualización y hardware Braille; ejecutar pruebas de integración.
+- **Salidas:** Sistema integrado funcional; reportes de pruebas de integración.
+- **Recursos:** Entornos de integración continua, dispositivos físicos y periféricos Braille, desarrolladores.
 
-### Proceso: Desarrollo del dashboard de monitoreo
+## Proceso: Verificación
 
-- **Entradas:** API de ingesta (proceso anterior); requisitos funcionales de visualización (Paso 2)
-- **Actividades:** Diseño de las vistas de monitoreo, consumo de la API, despliegue del dashboard
-- **Salidas:** Dashboard funcional en entorno de pruebas
-- **Recursos:** Framework frontend elegido por el equipo, librería de gráficos
+- **Entradas:** Sistema integrado; SRS; criterios de calidad.
+- **Actividades:** Ejecutar pruebas funcionales, de seguridad, de compatibilidad multiplataforma y de estrés (respuesta < 2 s, sin bloqueos).
+- **Salidas:** Informes de verificación; registro de defectos corregidos; evidencia de cumplimiento técnico.
+- **Recursos:** Suites de pruebas automatizadas, herramientas de pruebas de estrés (JMeter/Locust), equipo QA.
 
-## Proceso: Integración y despliegue
+## Proceso: Transición
 
-- **Entradas:** Firmware probado y reporte de pruebas de hardware (rama Hardware); dashboard funcional en entorno de pruebas (rama Software)
-- **Actividades:** Conexión del dispositivo físico al backend desplegado, validación end-to-end del flujo de datos (sensor → firmware → API → dashboard), ajustes finales de configuración
-- **Salidas:** Sistema IoT integrado y validado end-to-end
-- **Recursos:** Dispositivo prototipo, entorno de backend/dashboard desplegado, plan de pruebas de integración
+- **Entradas:** Sistema verificado; planes de despliegue; guías de usuario accesibles.
+- **Actividades:** Instalar la aplicación en los entornos objetivo (web, móvil, PC); configurar cuentas de administrador; preparar documentación de uso.
+- **Salidas:** Aplicación desplegada en producción; manuales de usuario y administrador en formato accesible.
+- **Recursos:** Tiendas de aplicaciones/servidores, personal de despliegue, instituciones piloto.
+
+## Proceso: Validación
+
+- **Entradas:** Sistema desplegado; necesidades de los interesados; metas de satisfacción.
+- **Actividades:** Conducir sesiones de pruebas de usabilidad con usuarios reales con discapacidad visual; aplicar encuesta SUS (> 68) y medir satisfacción (> 85%).
+- **Salidas:** Informe de validación de usuario; resultados SUS; acta de aceptación de la solución.
+- **Recursos:** Grupo focal de usuarios con discapacidad visual, formularios accesibles, analista UX/QA.
+
+## Proceso: Mantenimiento
+
+- **Entradas:** Sistema en operación; feedback de usuarios; reportes de soporte técnico.
+- **Actividades:** Recopilar y categorizar sugerencias; desarrollar parches y nuevas funcionalidades; desplegar actualizaciones en segundo plano sin interrumpir el servicio.
+- **Salidas:** Nuevas versiones del software; historial de actualizaciones; tickets de soporte resueltos.
+- **Recursos:** Panel de administración, sistema de feedback, pipeline de despliegue continuo, equipo de soporte y desarrollo.
 
